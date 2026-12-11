@@ -10,6 +10,6 @@
     "check": "node --check backend/server.js && node --check backend/database.js && node --check frontend/js/app.js"
   },
   "engines": {
-    "node": ">=22"
+    "node": "22.x"
   }
 }

@@ -1,13 +1,16 @@
 services:
   - type: web
-    name: marketly-marketplace
+    name: marketly-dino767-api-2026
     runtime: node
     plan: starter
     buildCommand: cd backend && npm install
     startCommand: cd backend && npm start
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: 22.23.5
       - key: JWT_SECRET
         generateValue: true
       - key: DATABASE_PATH

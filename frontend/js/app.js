@@ -1,4 +1,4 @@
-const API='/api';
+const API=window.MARKETLY_API_URL || '/api';
 const state={token:localStorage.getItem('marketly_token'),user:JSON.parse(localStorage.getItem('marketly_user')||'null'),products:[],categories:[],favorites:new Set(),cart:[],condition:'',category:'',query:'',sort:'recent'};
 const $=s=>document.querySelector(s);const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(url,options={}){const headers={'Content-Type':'application/json',...(state.token?{Authorization:`Bearer ${state.token}`}:{}) ,...(options.headers||{})};const r=await fetch(API+url,{...options,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Si è verificato un errore.');return data;}

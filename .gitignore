@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment and email credentials
+.env
+.env.*
+!.env.example
+backend/mail-config.json
+
+# Local SQLite data (never commit user accounts/orders)
+database/*.db
+database/*.db-*
+*.sqlite
+*.sqlite3
+
+# Logs and OS/editor files
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
